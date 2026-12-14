@@ -1,4 +1,4 @@
-use rand::Rng;
+use rand::RngExt;
 use std::sync::OnceLock;
 use zeroize::Zeroize;
 
@@ -72,11 +72,11 @@ impl Password {
     }
 }
 
-fn next_u32_bounded(rng: &mut impl Rng, bound: u32) -> u32 {
+fn next_u32_bounded(rng: &mut impl RngExt, bound: u32) -> u32 {
     rng.random_range(0..bound)
 }
 
-pub fn generate_random(rng: &mut impl Rng, cfg: &RandomConfig) -> Password {
+pub fn generate_random(rng: &mut impl RngExt, cfg: &RandomConfig) -> Password {
     let mut charset = String::new();
     if cfg.uppercase {
         charset.push_str(UPPERCASE);
@@ -107,7 +107,7 @@ pub fn generate_random(rng: &mut impl Rng, cfg: &RandomConfig) -> Password {
     Password(password)
 }
 
-pub fn generate_memorable(rng: &mut impl Rng, cfg: &MemorableConfig) -> Password {
+pub fn generate_memorable(rng: &mut impl RngExt, cfg: &MemorableConfig) -> Password {
     let words_raw: Vec<&str> = WORD_LIST.lines().collect();
     if words_raw.is_empty() {
         return Password("error-empty-wordlist".into());
@@ -162,7 +162,7 @@ pub fn truncate_word(word: &str) -> String {
     result
 }
 
-fn apply_random_capitalization(rng: &mut impl Rng, password: &str) -> String {
+fn apply_random_capitalization(rng: &mut impl RngExt, password: &str) -> String {
     let letter_positions: Vec<usize> = password
         .chars()
         .enumerate()
@@ -189,7 +189,7 @@ fn apply_random_capitalization(rng: &mut impl Rng, password: &str) -> String {
     chars.into_iter().collect()
 }
 
-fn apply_random_numbers(rng: &mut impl Rng, password: &str) -> String {
+fn apply_random_numbers(rng: &mut impl RngExt, password: &str) -> String {
     let count = (next_u32_bounded(rng, 3) + 1) as usize;
     let mut chars: Vec<char> = password.chars().collect();
     for _ in 0..count {

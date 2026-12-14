@@ -8,7 +8,7 @@ repository = "https://github.com/greenseeing/pwshark"
 [dependencies]
 ratatui = "0.30"
 crossterm = "0.29"
-rand = "0.9"
+rand = "0.10"
 clap = { version = "4", features = ["derive"] }
 # default-features = false drops the image-data feature (image/png/flate2/... codec
 # tree) that pwshark never uses — smaller binary and supply-chain surface.

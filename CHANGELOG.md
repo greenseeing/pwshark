@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release builds use Rust 1.100.1 instead of the cargo-zigbuild image's bundled
   Rust 1.93.0, which is out of support. The image moves to cargo-zigbuild 0.25.0,
   pinned by digest, and the workflow's actions are pinned to commit SHAs.
+- rand 0.9 → 0.10 (major). Passwords still come from `ThreadRng` (ChaCha12,
+  seeded from the OS).
 - Routine dependency updates: clap 4.6.10, arboard 3.7.0, zeroize 1.9.2.
 
 ## [0.3.3] - 2026-08-18

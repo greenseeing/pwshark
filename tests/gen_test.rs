@@ -3,7 +3,7 @@ use pwshark::gen::{calculate_entropy, effective_word_pool, generate_memorable, g
 
 const WORDLIST_LEN: usize = 17576;
 
-fn make_rng() -> impl rand::Rng {
+fn make_rng() -> impl rand::RngExt {
     rand::rng()
 }
 
