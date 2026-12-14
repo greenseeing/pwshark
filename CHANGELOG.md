@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - rustix 1.1.4 → 1.1.6 (RUSTSEC-2026-0486), pulled in by arboard's X11 backend.
+- ratatui 0.29 → 0.30 and crossterm 0.28 → 0.29. This moves lru 0.12.5 → 0.18.5
+  (RUSTSEC-2026-0253, GHSA-rhfx-m35p-ff5j) and drops the unmaintained paste crate
+  (RUSTSEC-2024-0436).
 
 ### Changed
 - Release builds use Rust 1.100.1 instead of the cargo-zigbuild image's bundled
