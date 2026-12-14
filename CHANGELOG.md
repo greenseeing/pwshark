@@ -4,6 +4,17 @@ All notable changes to pwshark are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+- rustix 1.1.4 → 1.1.6 (RUSTSEC-2026-0486), pulled in by arboard's X11 backend.
+
+### Changed
+- Release builds use Rust 1.100.1 instead of the cargo-zigbuild image's bundled
+  Rust 1.93.0, which is out of support. The image moves to cargo-zigbuild 0.25.0,
+  pinned by digest, and the workflow's actions are pinned to commit SHAs.
+- Routine dependency updates: clap 4.6.10, arboard 3.7.0, zeroize 1.9.2.
+
 ## [0.3.3] - 2026-08-18
 
 ### Fixed

@@ -3,9 +3,9 @@
 # the workflow's own token may write releases via `permissions` below.
 #
 # Image tags on cargo-zigbuild are the tool version, not the Rust version —
-# 0.23.0 ships Rust 1.93.0, while some lower-numbered tags carry a much older
-# Rust. GitHub's runners are amd64-only; the arm64 binary is cross-compiled,
-# exactly as it was on Codeberg's.
+# 0.25.0 still ships Rust 1.93.0, so the build step installs a pinned current
+# stable toolchain itself. GitHub's runners are amd64-only; the arm64 binary is
+# cross-compiled, exactly as it was on Codeberg's.
 name: release
 
 on:
@@ -18,16 +18,17 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    container: ghcr.io/rust-cross/cargo-zigbuild:0.23.0
+    container: ghcr.io/rust-cross/cargo-zigbuild:0.25.0@sha256:ea4ead607c097ff56803a672b2c6516ae231fa104fe75002b21c44865e4756b5
     defaults:
       run:
         # Container jobs default to sh; the build step below is written for bash.
         shell: bash
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: build
         run: |
-          rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl
+          rustup toolchain install 1.100.1 --profile minimal --target x86_64-unknown-linux-musl --target aarch64-unknown-linux-musl
+          rustup default 1.100.1
           cargo zigbuild --release --locked --target x86_64-unknown-linux-musl --target aarch64-unknown-linux-musl --bin pwshark
           mkdir -p dist
           cp target/x86_64-unknown-linux-musl/release/pwshark dist/pwshark-linux-amd64
@@ -36,7 +37,7 @@ jobs:
           # Per-file sidecars, not one combined sum file: install.sh fetches `<asset>.sha256`.
           cd dist && for f in pwshark-linux-amd64 pwshark-linux-arm64; do sha256sum "$f" > "$f.sha256"; done
       - name: publish
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           files: dist/*
           # Explicit: a release left drafted serves nothing — /releases/latest
